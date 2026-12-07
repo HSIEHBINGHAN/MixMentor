@@ -1,0 +1,7 @@
+PySide6
+sounddevice
+numpy
+soundfile
+miniaudio
+scipy
+pedalboard==0.9.26

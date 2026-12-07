@@ -1,0 +1,391 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>MixMentor 功能總覽</title><style>
+@page { size: A4; margin: 14mm 13mm; }
+body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; font-size: 10.5pt; line-height: 1.55; color: #1d1b26; }
+h1 { font-size: 20pt; color: #5b3fd1; border-bottom: 3px solid #9B6BFF; padding-bottom: 4px; }
+h2 { font-size: 15pt; color: #5b3fd1; margin-top: 22px; border-bottom: 1px solid #d9d2f5; padding-bottom: 3px; page-break-after: avoid; }
+h3 { font-size: 12.5pt; color: #2f6fe0; margin-top: 16px; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; page-break-inside: auto; }
+th, td { border: 1px solid #cfc8e8; padding: 4px 6px; vertical-align: top; }
+th { background: #efeafd; }
+tr { page-break-inside: avoid; }
+code { background: #f2eff9; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+pre { background: #f2eff9; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; font-size: 9.5pt; }
+blockquote { margin: 6px 0; padding: 4px 12px; border-left: 4px solid #9B6BFF; background: #f7f5fe; color: #444; }
+figure { margin: 8px 0 12px; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 125mm; border: 1px solid #cfc8e8; border-radius: 6px; }
+figcaption { font-size: 8.5pt; color: #666; margin-top: 2px; }
+hr { border: none; border-top: 1px solid #ddd; margin: 16px 0; }
+</style></head><body><h1>MixMentor 功能總覽（給 GPT 設計新手引導用）</h1>
+<blockquote>文件版本：對應 App <strong>V1.10.1</strong>（2026-11-17 整理）。<br>截圖都在同一個資料夾的 <code>screenshots/</code> 裡，檔名寫在每一段；最後有「截圖清單」。<br>數值（範圍、預設值）是直接從程式常數抄出來的，可以放心引用。</blockquote>
+<hr>
+<h2>0. 給 GPT 的閱讀說明（請先看）</h2>
+<p><strong>你的任務</strong>：根據這份文件，替 MixMentor 設計「新手引導」（第一次使用的導覽、每個步驟的說明文字、操作提示、小任務等）。使用者是<strong>完全沒有混音經驗的初學者</strong>（大學生、愛唱歌的人），只會用滑鼠、看不懂專業術語。</p>
+<p><strong>請遵守</strong>：</p>
+<ol><li>
+<strong>只引導 App 裡真的有的東西</strong>。按鈕、分頁、旋鈕的名字請照本文件寫的（＝畫面上的字），不要發明不存在的功能、快捷鍵或選單。第 10 節列了「目前<strong>沒有</strong>的功能」，引導裡不要提到它們。
+</li><li>
+介面語言是<strong>繁體中文（台灣用語）</strong>；部分旋鈕上的字是英文（INPUT、ATTACK、PEAK REDUCTION、AMOUNT…），引導時請「中文說明＋畫面上的英文」一起寫。
+</li><li>
+App 已經有一個「<strong>引導教學模式</strong>」開關（側邊欄左下角的核取方塊，第 9 節）。新手引導的內容最後會掛在這個開關底下（勾選才顯示）。
+</li><li>
+所有效果器<strong>只作用在人聲軌</strong>，伴奏軌只有音量和靜音。
+</li><li>
+AI 助理的能力和限制寫在第 6 節，引導時不要誇大（例如 AI <strong>聽不到</strong>聲音，只看數字）。
+</li></ol>
+<p><strong>App 一句話</strong>：MixMentor 是 Windows 桌面 App，讓初學者練習「人聲＋伴奏」的混音：匯入（或用範例）一軌伴奏、一軌人聲 →用 7 個內建效果器調人聲 → 讓 AI 助理分析混音、給白話建議 → 存專案、匯出成音檔。</p>
+<p><strong>最典型的新手流程</strong>：</p>
+<pre>首頁「立即開始」→ 開始混音 Step1：選「使用範例」（或匯入自己的伴奏／人聲）→ 按「開始混音」
+→ Step2：按播放聽 → 拖音量推桿讓人聲跟伴奏平衡 → 點右上角效果器分頁、轉旋鈕
+→ 點右下角「AI」→「分析我的混音」→ 照建議卡片的「帶我去調」調整 → 「重新分析」看有沒有變好
+→ 💾 儲存專案 → 📤 匯出音訊</pre>
+<hr>
+<h2>1. 整體畫面與導覽</h2>
+<p><strong>截圖</strong>：<code>screenshots/01_home.png</code>（首頁）、<code>screenshots/02_sidebar.png</code>（側邊欄）</p><figure><img src="screenshots/01_home.png"><figcaption>01_home.png</figcaption></figure><figure><img src="screenshots/02_sidebar.png"><figcaption>02_sidebar.png</figcaption></figure>
+<h3>1.1 側邊欄（每一頁都在左邊）</h3>
+<table><tr><th>項目</th><th>功能</th><th>狀態</th></tr><tr><td>首頁</td><td>開始混音的入口、最近專案</td><td>可用</td></tr><tr><td>開始混音</td><td>混音主畫面（Step1 選擇音訊、Step2 調整參數）</td><td>可用</td></tr><tr><td>混音教學</td><td>只有標題的空白頁</td><td><strong>還沒做</strong>（新手引導的內容之後可以放這裡）</td></tr><tr><td>我的專案</td><td>已存的專案：開啟、刪除</td><td>可用</td></tr><tr><td>混音分析</td><td>最近一次 AI 分析的詳細結果，一頁一頁翻</td><td>可用</td></tr><tr><td>關於我們</td><td>版本、更新日誌、開源授權</td><td>可用</td></tr><tr><td>偵測VST插件</td><td>掃描電腦上的 VST3 插件，勾選加進人聲軌</td><td>可用（進階）</td></tr><tr><td>設定</td><td>音訊、介面（字體大小）、AI 金鑰、開發者模式</td><td>可用</td></tr><tr><td>引導教學模式（核取方塊）</td><td>勾選後顯示教學內容（第 9 節）</td><td>目前只影響刪減EQ</td></tr><tr><td>結束程式</td><td>跳出確認視窗後關閉 App</td><td>可用</td></tr></table>
+<ul><li>
+品牌列「MixMentor」右邊的「‹」可以把側邊欄收成只剩圖示（再按「›」展開）。
+</li><li>
+左下角顯示版本號（例如 V1.10.1）。
+</li></ul>
+<h3>1.2 首頁</h3>
+<p><strong>截圖</strong>：<code>screenshots/01_home.png</code></p>
+<ul><li>
+大標「MixMentor／AI 互動式混音教學平台」。
+</li><li>
+「開始混音」卡片：「<strong>立即開始 ›</strong>」→ 開始混音頁。
+</li><li>
+「繼續上次混音」卡片：最近編輯的專案；右上「›」→ 我的專案。
+</li><li>
+「混音教學」卡片：「EQ 是什麼？」「Compressor 教學」「Reverb 入門」「De-esser 技巧」四個標籤<strong>目前只是顯示用，點了沒反應</strong>；右上「›」→ 混音教學（空白頁）。→ 這裡很適合放新手教學的入口。
+</li><li>
+「最近專案」：最多 4 個；「查看全部 ›」「📁 開啟專案」→ 我的專案。
+</li><li>
+最下方小提示：「調整參數後，記得仔細聆聽變化並參考右側的即時建議，會讓你的混音更進步！」
+</li></ul>
+<hr>
+<h2>2. 開始混音 Step1：選擇音訊</h2>
+<p><strong>截圖</strong>：<code>screenshots/03_step1_empty.png</code>（還沒選）、<code>screenshots/04_step1_loaded.png</code>（選了範例）</p><figure><img src="screenshots/03_step1_empty.png"><figcaption>03_step1_empty.png</figcaption></figure><figure><img src="screenshots/04_step1_loaded.png"><figcaption>04_step1_loaded.png</figcaption></figure>
+<p>頁首（Step1、Step2 共用）：「‹ 返回首頁」、<strong>專案名稱</strong>輸入框、💾 儲存專案、📤 匯出音訊、🔍 混音分析（後兩個在 Step2 才能按）。專案名稱預設帶入伴奏的檔名，可以自己改。</p>
+<p>三張卡片：</p>
+<table><tr><th>卡片</th><th>按鈕</th><th>說明</th></tr><tr><td>匯入伴奏</td><td>選擇檔案</td><td>WAV／MP3</td></tr><tr><td>匯入人聲</td><td>選擇檔案</td><td>WAV／MP3（人聲要是<strong>單獨錄的乾聲</strong>）</td></tr><tr><td>使用範例</td><td>選擇範例（下拉選單＋按鈕）</td><td>內建範例「夜空中最亮的星-男聲」（副歌，約 1 分 23 秒），人聲和伴奏一次帶入</td></tr></table>
+<ul><li>
+選好的檔案會顯示檔名、長度、取樣率、聲道，可以按「✕」拿掉重選。
+</li><li>
+右邊「目前選擇」：兩軌的波形預覽；「狀態：檔案已就緒，可以開始混音！」
+</li><li>
+左下「小提醒」：建議用 WAV、長度 1 分鐘以上。
+</li><li>
+兩軌都好了，「<strong>▶ 開始混音</strong>」才會亮 → 進入 Step2。
+</li><li>
+原始檔案被搬走時（開舊專案）會顯示紅字錯誤，重新選檔案就能接著開。
+</li><li>
+頁面最下方固定提示：「進到調整參數之後，點右下角的『AI』按鈕：AI 會分析你的混音、給你調整建議，也可以直接問問題！」
+</li></ul>
+<hr>
+<h2>3. 開始混音 Step2：調整參數（主畫面）</h2>
+<p><strong>截圖</strong>：<code>screenshots/05_step2_overview.png</code>（播放中）、<code>screenshots/06_top_bar_and_tabs.png</code>（頂端那排＋效果器分頁）、<code>screenshots/07_mixer_summary.png</code>（混音摘要）、<code>screenshots/11_step2_with_eq_open.png</code>（打開一個效果器面板的樣子）</p><figure><img src="screenshots/05_step2_overview.png"><figcaption>05_step2_overview.png</figcaption></figure><figure><img src="screenshots/06_top_bar_and_tabs.png"><figcaption>06_top_bar_and_tabs.png</figcaption></figure><figure><img src="screenshots/07_mixer_summary.png"><figcaption>07_mixer_summary.png</figcaption></figure><figure><img src="screenshots/11_step2_with_eq_open.png"><figcaption>11_step2_with_eq_open.png</figcaption></figure>
+<h3>3.1 頂端那排</h3>
+<ul><li>
+「‹ 返回上一步」：回 Step1（會暫停播放）。
+</li><li>
+專案名稱輸入框。
+</li><li>
+<strong>💾 儲存專案</strong>、<strong>📤 匯出音訊</strong>、<strong>🔍 混音分析</strong>：視窗窄的時候只剩圖示（滑鼠停上去會顯示名稱），寬的時候顯示文字。
+</li><li>
+<strong>效果器分頁</strong>（7 個）：刪減EQ、壓縮、去齒音、修飾EQ、LA-2A、Reverb、飽和（加了 VST 會多「🔌 插件名稱」分頁）。
+<ul><li>
+點一下 → 在人聲軌下面展開那個效果器的面板；一次只開一個，再點一次收起來。
+</li><li>
+<strong>分頁由左到右＝人聲的處理順序</strong>，按住拖曳可以換位置（進階功能）。
+</li><li>
+分頁外面亮<strong>薄荷綠外框</strong>＝這個效果器開著（沒有旁通）；滑鼠停上去會說「● 使用中」或「○ 旁通」。
+</li><li>
+字體大、視窗窄的時候，分頁會排到頂端按鈕下面一行。
+</li></ul>
+</li></ul>
+<h3>3.2 兩條音軌（上：伴奏、下：人聲）</h3>
+<p>每一軌左邊是<strong>音軌標頭</strong>、右邊是<strong>波形</strong>：</p>
+<table><tr><th>控制</th><th>操作</th><th>範圍／說明</th></tr><tr><td>音量推桿（橫的滑桿）</td><td>拖曳、滾輪、方向鍵</td><td>-15 ~ +15 dB，預設 0；拖的時候會顯示目前 dB。人聲的推桿在所有效果器之後</td></tr><tr><td>靜音</td><td>點一下（變紅＝靜音中）</td><td>這一軌不出聲</td></tr><tr><td>波形（右邊）</td><td>按住左右拖曳</td><td>調整這一軌的<strong>時間位置</strong>（對齊伴奏和人聲）；虛線＝時間 0。範例已經對齊好，不用動</td></tr></table>
+<h3>3.3 時間尺、播放</h3>
+<ul><li>
+波形上方的時間尺：<strong>點一下或按住拖曳</strong>＝跳到那個時間（播放中、暫停中都可以）。
+</li><li>
+左下「▶ 播放／⏸ 暫停」＋目前時間／總長。播到結尾<strong>自動從頭循環</strong>，要停就按暫停。
+</li><li>
+白色直線＝播放頭。
+</li></ul>
+<h3>3.4 混音摘要（右邊）</h3>
+<p><strong>截圖</strong>：<code>screenshots/07_mixer_summary.png</code></p>
+<ul><li>
+伴奏、人聲兩支直立的<strong>電平表</strong>（綠→黃→紅，0 ~ -60 dB 刻度），短橫線是最近 2 秒的最大值；下面是那一軌推桿的 dB。
+</li><li>
+錶的動作跟耳朵聽到的聲音同步。
+</li></ul>
+<h3>3.5 右下角「AI」按鈕</h3>
+<p>圓形漸層按鈕，點了開／關 AI 助理（第 6 節）。有沒看過的 AI 訊息時右上角有紅點寫幾則（<code>screenshots/38_ai_unread_badge.png</code>）。</p>
+<hr>
+<h2>4. 七個內建效果器（全部只作用在人聲）</h2>
+<p><strong>所有面板共同的規則</strong>（<code>screenshots/10_panel_surgical_eq.png</code> 等）：</p>
+<ul><li>
+面板固定在人聲軌下面、同一個大小。標題列左邊是名稱「（僅套用於人聲）」，右邊是：
+<ul><li>
+<strong>重置</strong>：所有參數回到預設（Reverb 沒有這個）。
+</li><li>
+狀態文字「<strong>啟用中／旁通</strong>」＋<strong>⏻ 開關鈕</strong>：關掉＝旁通（這個效果器完全不處理，方便比較前後差別）。旁通時開關變灰、狀態文字變「旁通」，EQ／飽和的曲線變淡（<code>screenshots/18_panel_bypassed_example.png</code>）；右上角那個分頁的薄荷綠外框也會消失。<figure><img src="screenshots/18_panel_bypassed_example.png"><figcaption>18_panel_bypassed_example.png</figcaption></figure>
+</li></ul>
+</li><li>
+<strong>旋鈕</strong>：按住<strong>上下拖曳</strong>改數值，<strong>雙擊</strong>回到預設值。旋鈕下面顯示目前的值。
+</li><li>
+調整立刻聽得到（播放中也可以調）。
+</li><li>
+預設：刪減EQ、修飾EQ、Reverb、飽和的參數是「中性」（等於沒作用）；1176、去齒音、LA-2A 一開始就有在壓。
+</li><li>
+預設處理順序：刪減EQ → 壓縮(1176) → 去齒音 → 修飾EQ → LA-2A → Reverb → 飽和 → 音量推桿。
+</li></ul>
+<h3>4.1 刪減EQ（先修問題）</h3>
+<p><strong>截圖</strong>：<code>screenshots/10_panel_surgical_eq.png</code>（播放中、開了引導教學模式、滑鼠停在「鼻音」節點）</p><figure><img src="screenshots/10_panel_surgical_eq.png"><figcaption>10_panel_surgical_eq.png</figcaption></figure>
+<p><strong>一句話</strong>：把人聲裡「不好聽的頻率」削掉——低頻雜音、悶、鼻音、太刺的咬字。</p>
+<p><strong>操作</strong>（沒有拉桿，直接在曲線上操作）：</p>
+<ul><li>
+拖曳<strong>彩色節點</strong>：左右＝頻率、上下＝增益（提升／削減）。
+</li><li>
+滑鼠<strong>停在節點上滾滾輪</strong>＝改 Q（影響的範圍寬窄）。
+</li><li>
+<strong>雙擊節點</strong>＝增益歸零、Q 回預設。
+</li><li>
+節點不能越過相鄰的節點。
+</li><li>
+曲線下方<strong>資訊列</strong>：滑鼠停著／拖著的節點會顯示「● 名稱 · 頻率 · 增益 · Q」，沒有時顯示操作提示。
+</li><li>
+播放時背後有<strong>即時頻譜</strong>（淡藍色，經過這個 EQ 之後的人聲）。
+</li><li>
+開「引導教學模式」時，圖上多了每個問題的<strong>建議範圍色塊＋文字</strong>（多為無用噪音／聲音貼耳度/混濁度／鼻音／咬字攻擊性）。
+</li></ul>
+<table><tr><th>節點</th><th>建議範圍</th><th>可調</th><th>預設</th><th>作用</th></tr><tr><td>低頻噪音清除（高通，藍）</td><td>80 ~ 120 Hz</td><td>只有頻率（只能左右拖）</td><td>100 Hz</td><td>切掉這個頻率以下的低頻（冷氣聲、麥克風碰撞）</td></tr><tr><td>聲音貼耳度/混濁度（紫）</td><td>200 ~ 300 Hz</td><td>頻率、增益 ±12 dB、Q 0.3 ~ 5</td><td>250 Hz、0 dB、Q 1</td><td>削一點＝比較不悶</td></tr><tr><td>鼻音（薄荷綠）</td><td>500 ~ 800 Hz</td><td>同上</td><td>650 Hz、0 dB、Q 1</td><td>削一點＝比較不鼻</td></tr><tr><td>咬字攻擊性（珊瑚紅）</td><td>3 ~ 5 kHz</td><td>同上</td><td>4 kHz、0 dB、Q 1</td><td>削一點＝咬字比較不刺</td></tr></table>
+<h3>4.2 壓縮（1176 風格壓縮器）</h3>
+<p><strong>截圖</strong>：<code>screenshots/12_panel_1176.png</code>（播放中，指針在壓）</p><figure><img src="screenshots/12_panel_1176.png"><figcaption>12_panel_1176.png</figcaption></figure>
+<p><strong>一句話</strong>：讓人聲大小聲比較平均、更有力道、更靠前。反應快，適合抓住突然變大聲的字。</p>
+<table><tr><th>控制（畫面上的字）</th><th>範圍</th><th>預設</th><th>作用</th></tr><tr><td>INPUT（大旋鈕）</td><td>-20 ~ +40 dB</td><td>0 dB</td><td><strong>決定壓多少</strong>：轉大＝把人聲推過內部固定門檻、壓更多（沒有 threshold 旋鈕）</td></tr><tr><td>OUTPUT（大旋鈕）</td><td>-20 ~ +20 dB</td><td>0 dB</td><td>壓完補回音量</td></tr><tr><td>ATTACK（小旋鈕）</td><td>20 ~ 800 µs（0.02 ~ 0.8 ms）</td><td>300 µs</td><td>越小越快抓住字的開頭</td></tr><tr><td>RELEASE（小旋鈕）</td><td>50 ~ 1100 ms</td><td>400 ms</td><td>壓完多快放開</td></tr><tr><td>RATIO（直排按鈕）</td><td>20:1／12:1／8:1／4:1／ALL</td><td>4:1</td><td>壓的比例；ALL＝全按模式，很兇、有破音感</td></tr><tr><td>GAIN REDUCTION 指針錶</td><td>-20 ~ 0（右邊紅色 0 ~ 3 是裝飾）</td><td>—</td><td>指針往左＝正在壓幾 dB，下面有數字讀數</td></tr></table>
+<h3>4.3 去齒音</h3>
+<p><strong>截圖</strong>：<code>screenshots/13_panel_deesser.png</code></p><figure><img src="screenshots/13_panel_deesser.png"><figcaption>13_panel_deesser.png</figcaption></figure>
+<p><strong>一句話</strong>：把「ㄙ、ㄕ、ㄘ」這種刺耳的嘶嘶聲壓下去，母音不受影響。</p>
+<table><tr><th>控制</th><th>範圍</th><th>預設</th><th>作用</th></tr><tr><td>去齒強度（大旋鈕，中間顯示數字）</td><td>0 ~ 100</td><td>50</td><td>越大越積極；不是固定的 dB，齒音越重壓越多。大約 50 壓 4 dB、100 最多壓 10 dB。旋鈕可以拖曳、滾輪、方向鍵（Page Up/Down 一次 10）、雙擊歸零</td></tr><tr><td>處理模式</td><td>寬頻／分離頻段</td><td>寬頻</td><td>寬頻＝整體人聲一起降低；分離頻段＝只降低 5 kHz 以上刺耳的高頻</td></tr><tr><td>音量錶</td><td>-60 ~ 0 dB</td><td>—</td><td>處理後的人聲音量</td></tr><tr><td>衰減錶</td><td>0 ~ -10 dB</td><td>—</td><td>現在壓了多少（齒音出現時才會動）</td></tr></table>
+<h3>4.4 修飾EQ（調音色、調味）</h3>
+<p><strong>截圖</strong>：<code>screenshots/14_panel_modify_eq.png</code>（滑鼠停在「空氣感/開放感」節點）</p><figure><img src="screenshots/14_panel_modify_eq.png"><figcaption>14_panel_modify_eq.png</figcaption></figure>
+<p><strong>一句話</strong>：刪減EQ 是「修問題」，修飾EQ 是「調味」：加厚、加亮、加空氣感。操作跟刪減EQ 一樣（拖節點、滾輪改 Q、雙擊歸零），7 個節點（顏色由左到右藍、青、綠、黃、橘、粉、紫），圖上沒有文字標註。</p>
+<table><tr><th>節點</th><th>建議範圍</th><th>類型</th><th>預設</th><th>作用</th></tr><tr><td>胸腔共鳴</td><td>80 ~ 120 Hz</td><td>低頻架（shelf）</td><td>100 Hz</td><td>提升＝更厚、更溫暖</td></tr><tr><td>貼耳感/濁度</td><td>200 ~ 300 Hz</td><td>鐘形</td><td>250 Hz</td><td>提升＝更貼近、太多會濁</td></tr><tr><td>鼻音/盒子感</td><td>400 ~ 600 Hz</td><td>鐘形</td><td>500 Hz</td><td>削減＝比較不像在盒子裡唱</td></tr><tr><td>用力感</td><td>750 Hz ~ 1.2 kHz</td><td>鐘形</td><td>975 Hz</td><td>調整「用力唱」的感覺</td></tr><tr><td>咬字清晰度/穿透力</td><td>2 ~ 4 kHz</td><td>鐘形</td><td>3 kHz</td><td>提升＝咬字更清楚、更穿透伴奏</td></tr><tr><td>明亮感/齒音</td><td>5 ~ 8 kHz</td><td>鐘形</td><td>6.5 kHz</td><td>提升＝更亮；太多齒音會刺</td></tr><tr><td>空氣感/開放感</td><td>10 ~ 16 kHz</td><td>高頻架（shelf）</td><td>13 kHz</td><td>提升＝更開闊、有空氣感</td></tr></table>
+<p>每個節點的增益 -12 ~ +12 dB（預設 0）、Q 0.3 ~ 5（預設 1）。播放時一樣有即時頻譜。</p>
+<h3>4.5 LA-2A（光學壓縮器）</h3>
+<p><strong>截圖</strong>：<code>screenshots/15_panel_la2a.png</code>（播放中）</p><figure><img src="screenshots/15_panel_la2a.png"><figcaption>15_panel_la2a.png</figcaption></figure>
+<p><strong>一句話</strong>：比 1176 溫柔、慢的壓縮器，讓人聲平滑、溫暖、跟伴奏黏在一起。常跟 1176 串著用（先 1176 抓突然的大聲，再 LA-2A 整體撫平）。</p>
+<table><tr><th>控制</th><th>範圍</th><th>預設</th><th>作用</th></tr><tr><td>PEAK REDUCTION（大旋鈕）</td><td>0 ~ 100</td><td>60</td><td>壓縮量：越大壓越多。太小時人聲碰不到門檻，就完全不壓</td></tr><tr><td>GAIN（大旋鈕）</td><td>-12 ~ +12 dB</td><td>0 dB</td><td>壓完補回音量</td></tr><tr><td>工作模式</td><td>壓縮 Compress／限制 Limit</td><td>壓縮</td><td>Compress＝柔和黏合（約 3:1）；Limit＝比例更陡，壓制突出的峰值（約 12:1）</td></tr><tr><td>增益衰減錶</td><td>0 ~ -24 dB</td><td>—</td><td>現在壓了多少</td></tr><tr><td>輸出電平錶</td><td>-60 ~ 0 dB</td><td>—</td><td>處理後的音量</td></tr></table>
+<h3>4.6 Reverb（混響）</h3>
+<p><strong>截圖</strong>：<code>screenshots/16_panel_reverb.png</code></p><figure><img src="screenshots/16_panel_reverb.png"><figcaption>16_panel_reverb.png</figcaption></figure>
+<p><strong>一句話</strong>：加上空間感（像在房間、大廳唱），讓人聲不要太乾、跟伴奏融在一起。乾的人聲不受影響，混響是另外加上去的。</p>
+<table><tr><th>控制</th><th>範圍</th><th>預設</th><th>作用</th></tr><tr><td>空間類型</td><td>PLATE／ROOM／HALL</td><td>PLATE</td><td>PLATE＝明亮細緻、沒有房間感，人聲最經典；ROOM＝短而自然，像在小房間；HALL＝長而寬廣，音樂廳般</td></tr><tr><td>AMOUNT（混響量）</td><td>0 ~ 100</td><td><strong>0</strong>（沒有混響）</td><td>加多少混響；學員自己轉才會有</td></tr><tr><td>PRE-DELAY</td><td>0 ~ 100 ms</td><td>20 ms</td><td>人聲和殘響之間的間隔，大一點人聲比較清楚</td></tr></table>
+<p>（Reverb 面板只有開關，沒有「重置」；旋鈕雙擊回預設。播到結尾殘響會自然接到開頭。）</p>
+<h3>4.7 飽和（Saturation）</h3>
+<p><strong>截圖</strong>：<code>screenshots/17_panel_saturation.png</code>（示範：LOW 40、TUBE 30）</p><figure><img src="screenshots/17_panel_saturation.png"><figcaption>17_panel_saturation.png</figcaption></figure>
+<p><strong>一句話</strong>：加一點「類比的溫暖、厚度、空氣感」。三顆旋鈕由左到右＝低頻、中頻、高頻；右邊曲線顯示哪一段被加強。</p>
+<table><tr><th>旋鈕</th><th>範圍</th><th>預設</th><th>作用</th></tr><tr><td>LOW</td><td>0 ~ 100</td><td>0</td><td>低頻 100–300Hz「厚度・飽滿」：讓人聲更飽滿溫暖；大聲小聲飽和程度一樣</td></tr><tr><td>TUBE</td><td>0 ~ 100</td><td>0</td><td>中頻 1k–10kHz「管式・溫暖」</td></tr><tr><td>TAPE</td><td>0 ~ 100</td><td>0</td><td>高頻 10k–20kHz「磁帶・空氣感」</td></tr></table>
+<p>（LOW 沒有細部設定選項，這是刻意的決定。）</p>
+<h3>4.8 VST 插件（進階，選用）</h3>
+<p><strong>截圖</strong>：<code>screenshots/20_vst_page.png</code>（偵測VST插件頁）、<code>screenshots/21_panel_vst.png</code>（VST 面板）</p><figure><img src="screenshots/20_vst_page.png"><figcaption>20_vst_page.png</figcaption></figure><figure><img src="screenshots/21_panel_vst.png"><figcaption>21_panel_vst.png</figcaption></figure>
+<ul><li>
+「偵測VST插件」頁：掃描標準位置（Common Files\VST3 等）＋「新增資料夾…」加的位置；<strong>只支援 VST3</strong>（VST2 只偵測、標「不支援」）。每個插件一張卡：「<strong>加入人聲軌</strong>」核取方塊、名稱、廠商·類別·版本、路徑、狀態（可使用／不支援…）。
+</li><li>
+勾選後，混音頁右上角多一個「🔌 插件名稱」分頁，接在處理順序最後。
+</li><li>
+VST 面板：左邊參數列表（拉桿／下拉選單），右邊資訊＋「<strong>開啟原廠介面</strong>」「<strong>從混音移除</strong>」；標題列有重置＋開關。
+</li><li>
+插件有延遲時 App 會自動對齊伴奏。AI 讀不到 VST 的內部設定。
+</li></ul>
+<hr>
+<h2>5. 儲存、我的專案、匯出</h2>
+<h3>5.1 💾 儲存專案</h3>
+<ul><li>
+存：專案名稱、伴奏／人聲的<strong>檔案路徑</strong>（不複製音檔）、音量、靜音、時間位置、<strong>所有效果器參數</strong>、處理順序、VST、最近一次 AI 分析。
+</li><li>
+按下去按鈕短暫變成「✅ 已儲存」。之後再按＝覆蓋同一個專案。
+</li><li>
+沒有「未儲存」提醒、沒有自動存檔（AI 分析結果例外：分析完會自動存進已存的專案）。
+</li></ul>
+<h3>5.2 我的專案</h3>
+<p><strong>截圖</strong>：<code>screenshots/22_my_projects.png</code></p><figure><img src="screenshots/22_my_projects.png"><figcaption>22_my_projects.png</figcaption></figure>
+<ul><li>
+列出所有專案（名稱、最後編輯時間、伴奏／人聲檔名）；「<strong>開啟 ›</strong>」→ 自動載入音訊、還原所有設定、直接進 Step2；🗑 刪除（會先確認）。
+</li></ul>
+<h3>5.3 📤 匯出音訊</h3>
+<p><strong>截圖</strong>：<code>screenshots/23_export_done.png</code>（匯出完成視窗）</p><figure><img src="screenshots/23_export_done.png"><figcaption>23_export_done.png</figcaption></figure>
+<ul><li>
+會先暫停播放，跳出 Windows「另存新檔」視窗：預設檔名＝專案名稱，記得上次的資料夾和格式。
+</li><li>
+格式：<strong>WAV 24-bit</strong>（預設）／WAV 16-bit（CD 規格）／WAV 32-bit 浮點／FLAC 24-bit（無損壓縮）／MP3 320 kbps。
+</li><li>
+進度視窗（可取消）→ 完成視窗：檔名、資料夾、長度、格式、峰值；聲音超過 0 dBFS 被削掉會提醒；「📂 開啟所在資料夾」。
+</li><li>
+匯出的聲音＝播放時聽到的（所有效果器、音量都算），但<strong>不受設定頁的「主音量」影響</strong>（主音量只是監聽音量）。結尾的殘響會完整保留。
+</li></ul>
+<hr>
+<h2>6. AI 功能（AI 助理＋混音分析）</h2>
+<h3>6.1 使用前</h3>
+<ul><li>
+需要一組 <strong>OpenRouter API 金鑰</strong>（免費申請）：設定頁「AI 混音建議」貼上 →「儲存金鑰」→ 可以按「測試連線」。只用<strong>免費模型</strong>（沒儲值的帳號每天 50 次、每分鐘 20 次）。沒有金鑰時分析照樣能做，只是沒有 AI 建議，對話裡會出現「前往設定頁」。
+</li><li>
+第一次打開 AI 助理會先顯示「<strong>使用前說明</strong>」，按「<strong>了解，開始使用</strong>」才能用（<code>screenshots/31_ai_first_use_privacy.png</code>）：<figure><img src="screenshots/31_ai_first_use_privacy.png"><figcaption>31_ai_first_use_privacy.png</figcaption></figure>
+<ul><li>
+分析在你的電腦上進行，<strong>不會上傳音訊</strong>；
+</li><li>
+送給 AI 的只有：分析數字、目前的效果器設定、你輸入的問題；
+</li><li>
+免費模型的供應商可能會記錄送出的內容，請不要輸入個人資料。
+</li></ul>
+</li></ul>
+<h3>6.2 打開 AI 助理</h3>
+<ul><li>
+Step2 右下角的「<strong>AI</strong>」按鈕（<code>screenshots/30_ai_button.png</code>），或頂端的「🔍 混音分析」（直接開始分析）。<figure><img src="screenshots/30_ai_button.png"><figcaption>30_ai_button.png</figcaption></figure>
+</li><li>
+AI 助理是疊在混音頁右側的對話視窗（不是另一個視窗），可以邊看邊調；右上「✕」收起來（對話留著）。
+</li><li>
+標題下面顯示用的是哪個 AI 模型（例如「AI 模型：Nemotron 3.5 Super VL（免費）」）。
+</li></ul>
+<h3>6.3 分析我的混音</h3>
+<p><strong>截圖</strong>：<code>screenshots/32_ai_analysis_progress.png</code>（進度視窗）、<code>screenshots/33_ai_analysis_card_and_waiting.png</code>（分析結果＋等 AI）</p><figure><img src="screenshots/32_ai_analysis_progress.png"><figcaption>32_ai_analysis_progress.png</figcaption></figure><figure><img src="screenshots/33_ai_analysis_card_and_waiting.png"><figcaption>33_ai_analysis_card_and_waiting.png</figcaption></figure>
+<ol><li>
+按「🔍 分析我的混音」（分析過之後變「🔄 重新分析」）。會先暫停播放。
+</li><li>
+進度視窗「分析混音」：把整首歌照目前設定算一次（跟匯出一樣），量<strong>七個面向＋錄音品質</strong>。在電腦上算，幾秒到十幾秒。
+</li><li>
+對話裡出現「<strong>📊 混音分析結果</strong>」卡片：每一項一行＋狀態標籤；「錄音檢查」一行總結；「📊 查看詳細分析」→ 混音分析頁。
+</li><li>
+接著「⏳ AI 正在看分析結果…（模型名稱）」，免費模型有時要排隊，<strong>可能要等一兩分鐘</strong>；可以按「取消」。
+</li></ol>
+<p><strong>狀態標籤</strong>：✓ 剛好（在參考範圍內）／↓ 偏低／↑ 偏高／⚠ 要注意／— 量不到。</p>
+<p><strong>七個面向</strong>（參考範圍是用範例人聲校準的經驗值，不是硬性標準）：</p>
+<table><tr><th>面向（畫面上的名字）</th><th>量什麼</th><th>參考範圍</th><th>偏離時常見的調法</th></tr><tr><td>人聲比伴奏</td><td>人聲和伴奏聽起來的音量差（正＝人聲比較大）</td><td>-3 ~ +2 dB（熱門歌曲中位數約 -0.4）</td><td>人聲音量推桿</td></tr><tr><td>遮蔽（被伴奏蓋住的頻段）</td><td>哪個頻段人聲被伴奏蓋住</td><td>沒有被蓋住超過 8 dB 的頻段（5–10 kHz 不判斷）</td><td>修飾EQ「咬字清晰度」</td></tr><tr><td>音色（高低頻比例）</td><td>高頻和低頻的比例（斜率 dB/oct）</td><td>-5.5 ~ -1.5 dB/oct（太低＝悶、太高＝亮刺）</td><td>修飾EQ、刪減EQ</td></tr><tr><td>動態（句子之間的大小聲差）</td><td>句子之間忽大忽小的程度</td><td>5 ~ 11 dB</td><td>1176、LA-2A</td></tr><tr><td>齒音（聽起來比母音大多少）</td><td>「ㄙ、ㄕ」比母音大多少</td><td>-9 ~ +1 dB</td><td>去齒音</td></tr><tr><td>寬度</td><td>人聲的立體寬度</td><td>3 ~ 30 %</td><td>（單聲道錄的人聲通常偏低；加 Reverb 會寬一點）</td></tr><tr><td>空間感（句尾的殘響）</td><td>句子結尾後的殘響量</td><td>-35 ~ -18 dB（沒有混響時「偏低」）</td><td>Reverb 混響量</td></tr></table>
+<p><strong>錄音檢查</strong>（原始人聲，還沒經過效果器）：破音（削波）、錄音音量、底噪、哼聲（電源干擾）、噴麥（低頻爆音）、錄音頻寬、錄音的房間回音。錄音本身的問題（例如破音）後製救不回來時，AI 只會提醒，不會硬給一個調法。</p>
+<h3>6.4 AI 的分析報告和建議卡片</h3>
+<p><strong>截圖</strong>：<code>screenshots/34_ai_report_and_suggestions.png</code>、<code>screenshots/35_ai_suggestion_cards_bottom.png</code>（這兩張的 AI 文字是照真的分析結果編的<strong>示意</strong>內容）</p><figure><img src="screenshots/34_ai_report_and_suggestions.png"><figcaption>34_ai_report_and_suggestions.png</figcaption></figure><figure><img src="screenshots/35_ai_suggestion_cards_bottom.png"><figcaption>35_ai_suggestion_cards_bottom.png</figcaption></figure>
+<ul><li>
+「<strong>AI 助理的分析報告</strong>」：2～3 句白話總評（先說做得好的，再說最需要改善的）。
+</li><li>
+<strong>建議卡片</strong>最多 3 張（混音不錯時可能 0 張）：編號＋「效果器 · 控制」標題、「<strong>建議：</strong>數值」、「為什麼：…」、「怎麼調：…」、「🎯 <strong>帶我去調</strong>」。
+</li><li>
+最後一句：「以上是 AI 根據分析數字給的建議，好不好聽還是以你的耳朵為準。調完可以按『重新分析』再看一次。」
+</li><li>
+AI 的說話方式：新手白話、少術語、不堆數字；只建議 App 面板上有的控制、數值在範圍內。
+</li></ul>
+<h3>6.5 🎯 帶我去調</h3>
+<p><strong>截圖</strong>：<code>screenshots/36_ai_guide_me_highlight.png</code></p><figure><img src="screenshots/36_ai_guide_me_highlight.png"><figcaption>36_ai_guide_me_highlight.png</figcaption></figure>
+<ul><li>
+按卡片的「帶我去調」：AI 助理收起來 → 打開對應的效果器分頁 → 捲到那個控制 → 外面閃一圈<strong>薄荷綠框</strong>＋提示（例如「Reverb · 混響量：建議 20」），約 7 秒後消失。
+</li><li>
+EQ 的建議會框住曲線上的那個節點；音量的建議會框住那一軌的推桿。
+</li><li>
+<strong>不會自動改數值</strong>（沒有一鍵套用），學員要自己動手調——這是教學設計。框不擋滑鼠，可以直接調。
+</li></ul>
+<h3>6.6 問 AI 問題（追問）</h3>
+<p><strong>截圖</strong>：<code>screenshots/37_ai_followup_concept_question.png</code>（真實 AI 回答）</p><figure><img src="screenshots/37_ai_followup_concept_question.png"><figcaption>37_ai_followup_concept_question.png</figcaption></figure>
+<ul><li>
+下面的輸入框「問 AI 一個問題…」→ Enter 或「送出」。AI 會記得最近 6 輪對話和這次的分析。
+</li><li>
+<strong>觀念問題</strong>（例如「LA2A是甚麼」「1176 跟 LA-2A 差在哪？」「去齒音有什麼用」）：AI 只用 3～4 句白話解釋是什麼、聽起來怎樣，<strong>不會扯到你目前的參數、也不給調整建議</strong>，最後一句說在哪個分頁。
+</li><li>
+<strong>問自己的混音</strong>（例如「我的人聲聽起來有點悶，要怎麼調？」）：AI 會參考你現在的設定，200 字以內，最多講 1～2 個控制、給一個大概的數字。
+</li><li>
+真實回答範例（2026-11-13，Nemotron 3.5 Super VL）：
+<ul><li>
+問「LA2A是甚麼」→「LA-2A 是一種人聲常用的壓縮器，聽起來溫暖、平滑……在 MixMentor 裡，它在右上角的『LA-2A』分頁。」
+</li><li>
+問「1176 跟 LA-2A 差在哪？」→「……簡單來說，1176 像靈敏的守門員，LA-2A 像溫柔的管家。」
+</li><li>
+問「我的人聲聽起來有點悶，要怎麼調？」→ 只建議修飾EQ「明亮感/齒音」往上拉約 +2 dB。
+</li></ul>
+</li></ul>
+<h3>6.7 重新分析（AI 會接著上一次）</h3>
+<ul><li>
+照建議調完按「🔄 重新分析」。AI 會拿到：上一次的建議（以及學員有沒有照著調）、每一項分析數字「上一次 → 這一次」、學員之後改過哪些控制。
+</li><li>
+所以 AI 會先稱讚變好的地方，已經改好的項目不會再挑、不會給相反的建議；還沒到範圍的，會建議同一個控制再多調一點；全部在範圍內就不給建議。
+</li></ul>
+<h3>6.8 未讀紅點</h3>
+<p><strong>截圖</strong>：<code>screenshots/38_ai_unread_badge.png</code></p><figure><img src="screenshots/38_ai_unread_badge.png"><figcaption>38_ai_unread_badge.png</figcaption></figure>
+<ul><li>
+AI 助理收起來的時候，AI 回了新訊息（分析結果、分析報告、回答、錯誤提醒）→「AI」按鈕右上角出現<strong>紅點寫幾則</strong>（像 LINE）。打開就消失。
+</li></ul>
+<h3>6.9 AI 的限制（引導時請照實說）</h3>
+<ul><li>
+AI <strong>聽不到聲音</strong>，只看 MixMentor 量出來的數字和目前的設定；建議僅供參考，以耳朵為準。
+</li><li>
+讀不到 VST 插件的內部設定。
+</li><li>
+免費模型會排隊、有每日次數限制、偶爾出錯（會顯示原因和「重試」）。
+</li><li>
+只存「最近一次」的分析和建議（跟著專案存），不存整段對話。
+</li></ul>
+<h3>6.10 「混音分析」頁（側邊欄）</h3>
+<p><strong>截圖</strong>：<code>screenshots/40_analysis_page_00.png</code> ～ <code>40_analysis_page_10.png</code></p><figure><img src="screenshots/40_analysis_page_00.png"><figcaption>40_analysis_page_00.png</figcaption></figure>
+<ul><li>
+顯示最近一次分析的詳細結果，<strong>一頁一頁翻</strong>：「‹ 上一頁／下一頁 ›」、下面的圓點、鍵盤 ← →。
+</li><li>
+共 11 頁：
+<ul><li>
+00 總覽：整首響度、峰值、人聲／伴奏響度、各狀態幾項；各項結果點一下跳到那一頁。
+</li><li>
+01 AI 助理的分析報告：總評＋建議。
+</li><li>
+02 效果器實際壓了多少：1176、LA-2A、去齒音實際平均壓幾 dB、大聲時壓幾 dB，LA-2A 的 Peak Reduction 要轉到多少才會開始壓（<code>screenshots/40_analysis_page_02.png</code>）。<figure><img src="screenshots/40_analysis_page_02.png"><figcaption>40_analysis_page_02.png</figcaption></figure>
+</li><li>
+03～09 七個面向各一頁：說明、數值、參考範圍量尺（人聲比伴奏還有熱門歌曲中位數的虛線）、結果（<code>screenshots/40_analysis_page_03.png</code>）；遮蔽有各頻段的左右長條圖（<code>screenshots/40_analysis_page_04.png</code>）、音色有頻譜圖（<code>screenshots/40_analysis_page_05.png</code>）。<figure><img src="screenshots/40_analysis_page_03.png"><figcaption>40_analysis_page_03.png</figcaption></figure><figure><img src="screenshots/40_analysis_page_04.png"><figcaption>40_analysis_page_04.png</figcaption></figure><figure><img src="screenshots/40_analysis_page_05.png"><figcaption>40_analysis_page_05.png</figcaption></figure>
+</li><li>
+10 錄音檢查：每一項的狀態和說明（破音、噴麥會列出時間點）（<code>screenshots/40_analysis_page_10.png</code>）。<figure><img src="screenshots/40_analysis_page_10.png"><figcaption>40_analysis_page_10.png</figcaption></figure>
+</li></ul>
+</li><li>
+上方「專案」下拉選單：可以看其他專案存的分析；右上「🤖 AI 建議」「🔄 重新分析」（回到混音頁做）。
+</li><li>
+還沒分析過時顯示說明＋「前往開始混音」。
+</li></ul>
+<hr>
+<h2>7. 設定頁</h2>
+<p><strong>截圖</strong>：<code>screenshots/50_settings_full.png</code></p><figure><img src="screenshots/50_settings_full.png"><figcaption>50_settings_full.png</figcaption></figure>
+<table><tr><th>區塊</th><th>項目</th><th>說明</th></tr><tr><td>音訊設定</td><td>主音量</td><td>0 ~ 100 %，預設 80 %（只影響監聽，不影響匯出）</td></tr><tr><td></td><td>輸出裝置</td><td>預設「系統預設（跟隨 Windows）」：插耳機、換喇叭會自動跟著換</td></tr><tr><td></td><td>輸入裝置</td><td>（目前 App 沒有錄音功能）</td></tr><tr><td></td><td>Buffer Size</td><td>預設 512；越大越不容易斷音、但聲音延遲越大</td></tr><tr><td></td><td>取樣率</td><td>預設 44100 Hz</td></tr><tr><td>介面設定</td><td>顯示模式</td><td>全螢幕／無邊框全螢幕／視窗</td></tr><tr><td></td><td>解析度</td><td>視窗模式時的大小</td></tr><tr><td></td><td>字體大小</td><td>標準／大（+2）／<strong>特大（+4，預設）</strong>；重新開啟 App 後生效</td></tr><tr><td></td><td>套用／返回</td><td>上面兩區要按「套用」才生效；「返回」回上一頁</td></tr><tr><td>AI 混音建議</td><td>OpenRouter API 金鑰</td><td>貼上金鑰、「顯示」、「儲存金鑰」「測試連線」「清除金鑰」；按了就生效</td></tr><tr><td>開發者</td><td>開發者模式</td><td>開一個常駐的開發者工具視窗（給開發者用，新手不用管）</td></tr></table>
+<hr>
+<h2>8. 關於我們、更新日誌</h2>
+<p><strong>截圖</strong>：<code>screenshots/51_about.png</code>、<code>screenshots/52_changelog.png</code></p><figure><img src="screenshots/51_about.png"><figcaption>51_about.png</figcaption></figure><figure><img src="screenshots/52_changelog.png"><figcaption>52_changelog.png</figcaption></figure>
+<ul><li>
+App 名稱、版本、「📜 查看更新日誌」（每一版做了什麼）、開源授權聲明（pedalboard，GPLv3）。
+</li></ul>
+<hr>
+<h2>9. 目前已有的教學相關功能（新手引導可以接在這些上面）</h2>
+<table><tr><th>現有功能</th><th>位置</th><th>現況</th></tr><tr><td><strong>引導教學模式</strong>（核取方塊）</td><td>側邊欄左下</td><td>勾選狀態會記住。<strong>目前只有一個效果</strong>：刪減EQ 曲線上顯示各問題的建議範圍色塊＋文字。規劃中：勾選後混音流程的每個步驟都要說明「這個步驟在做什麼」和「操作注意事項」——<strong>新手引導的內容就是要放在這裡</strong></td></tr><tr><td>混音教學頁</td><td>側邊欄</td><td>空白頁，還沒有內容</td></tr><tr><td>首頁「混音教學」卡片的四個標籤</td><td>首頁</td><td>只是顯示，點了沒反應</td></tr><tr><td>各頁的小提示</td><td>首頁最下方、Step1「小提醒」、混音頁最下方</td><td>固定文字</td></tr><tr><td>面板上的說明文字</td><td>去齒音的模式說明、LA-2A／Reverb 的選項說明、飽和旋鈕下的頻段說明</td><td>固定文字</td></tr><tr><td>滑鼠停留提示（tooltip）</td><td>大部分按鈕、旋鈕、分頁</td><td>一兩句說明</td></tr><tr><td>AI 助理</td><td>Step2 右下角</td><td>可以問任何混音觀念（第 6.6 節）</td></tr><tr><td>「帶我去調」的薄荷綠框</td><td>第 6.5 節</td><td>可以當作「引導學員看哪裡」的現成視覺樣式</td></tr></table>
+<hr>
+<h2>10. 目前<strong>沒有</strong>的功能（引導裡不要提到）</h2>
+<ul><li>
+錄音（App 只能匯入檔案）。
+</li><li>
+伴奏軌的效果器（只有音量／靜音）；效果器只作用在人聲。
+</li><li>
+復原／重做（Undo／Redo）、自動化（automation）、多軌（超過兩軌）。
+</li><li>
+播放的鍵盤快捷鍵（空白鍵不會播放）。
+</li><li>
+一鍵套用 AI 建議（要自己調）。
+</li><li>
+分軌匯出、選範圍匯出、響度標準化。
+</li><li>
+「未儲存變更」提醒、自動存專案（只有 AI 分析會自動存進已存的專案）。
+</li><li>
+混音流程原本規劃的 Step3「AI 分析回饋」、Step4「完成混音」頁面（目前 AI 分析在 Step2 的 AI 助理和「混音分析」頁）。
+</li><li>
+AI 聽聲音（AI 只看數字）。
+</li><li>
+飽和 LOW 的細部設定（刻意不做）。
+</li></ul>
+<hr>
+<h2>11. 給新手的名詞小抄（引導文字可以直接用）</h2>
+<table><tr><th>名詞</th><th>白話</th></tr><tr><td>混音</td><td>把伴奏和人聲調到好聽、平衡，聽起來像同一首歌</td></tr><tr><td>dB（分貝）</td><td>音量的單位；+6 dB 大約大聲一倍的感覺，±1 dB 是小調整</td></tr><tr><td>頻率（Hz）</td><td>聲音的高低：數字小＝低沉（100 Hz），數字大＝尖亮（10 kHz）</td></tr><tr><td>EQ（等化器）</td><td>調整不同頻率的大小聲，像音響上的低音、高音旋鈕，但更精細</td></tr><tr><td>增益（Gain）</td><td>某個頻率或整體「加大／減小」多少 dB</td></tr><tr><td>Q</td><td>EQ 影響的範圍寬窄：Q 大＝窄而精準，Q 小＝寬而柔和</td></tr><tr><td>壓縮器（Compressor）</td><td>自動把太大聲的地方壓小，讓大小聲比較平均</td></tr><tr><td>Ratio（比例）</td><td>壓縮的力道：4:1 溫和、20:1 很兇</td></tr><tr><td>Attack／Release</td><td>壓縮器多快開始壓／多快放開</td></tr><tr><td>增益衰減（Gain Reduction）</td><td>壓縮器「現在壓了多少 dB」</td></tr><tr><td>齒音</td><td>「ㄙ、ㄕ、ㄘ、ㄗ」的嘶嘶聲，太多會刺耳</td></tr><tr><td>混響（Reverb）</td><td>聲音在空間裡的回響，讓人聲有空間感</td></tr><tr><td>Pre-delay</td><td>人聲出來後，回響晚一點點才出現的時間</td></tr><tr><td>飽和（Saturation）</td><td>模擬類比器材的溫暖、厚度</td></tr><tr><td>旁通（Bypass）</td><td>暫時關掉效果器，比較「有／沒有」的差別</td></tr><tr><td>電平表</td><td>顯示音量大小的直條，紅色＝太大聲</td></tr><tr><td>LUFS</td><td>「聽起來多大聲」的單位（混音分析頁用）</td></tr><tr><td>削波（破音）</td><td>音量超過上限被切掉，會有破掉的聲音</td></tr><tr><td>處理順序</td><td>人聲依序經過哪些效果器（右上角分頁由左到右）</td></tr></table>
+<hr>
+<h2>12. 截圖清單</h2>
+<p>截圖條件：視窗 1440×900、字體大小「特大」（預設）、範例歌曲「夜空中最亮的星」、播放中（錶和頻譜有在動）。AI 的分析報告／建議卡片是照真實分析結果編的示意內容；追問的回答是真實 AI 的原文。</p>
+<table><tr><th>檔名</th><th>內容</th></tr><tr><td><code>01_home.png</code></td><td>首頁（含側邊欄、最近專案）</td></tr><tr><td><code>02_sidebar.png</code></td><td>側邊欄（含「引導教學模式」核取方塊、版本號）</td></tr><tr><td><code>03_step1_empty.png</code></td><td>開始混音 Step1：還沒選音訊</td></tr><tr><td><code>04_step1_loaded.png</code></td><td>Step1：選了範例，「開始混音」可以按</td></tr><tr><td><code>05_step2_overview.png</code></td><td>Step2 主畫面（兩軌、時間尺、播放中、混音摘要、效果器分頁、AI 按鈕、最下方提示）</td></tr><tr><td><code>06_top_bar_and_tabs.png</code></td><td>頂端那排：返回、專案名稱、💾📤🔍、七個效果器分頁（薄荷綠外框＝開著）</td></tr><tr><td><code>07_mixer_summary.png</code></td><td>混音摘要：伴奏／人聲電平表</td></tr><tr><td><code>10_panel_surgical_eq.png</code></td><td>刪減EQ（引導教學模式開著：建議範圍色塊；即時頻譜；資訊列）</td></tr><tr><td><code>11_step2_with_eq_open.png</code></td><td>Step2 打開刪減EQ 面板的整個畫面（面板在人聲軌下面）</td></tr><tr><td><code>12_panel_1176.png</code></td><td>1176 壓縮（GAIN REDUCTION 指針在壓）</td></tr><tr><td><code>13_panel_deesser.png</code></td><td>去齒音</td></tr><tr><td><code>14_panel_modify_eq.png</code></td><td>修飾EQ（7 個節點、資訊列）</td></tr><tr><td><code>15_panel_la2a.png</code></td><td>LA-2A（增益衰減錶在動）</td></tr><tr><td><code>16_panel_reverb.png</code></td><td>Reverb</td></tr><tr><td><code>17_panel_saturation.png</code></td><td>飽和（示範 LOW 40、TUBE 30 的曲線）</td></tr><tr><td><code>18_panel_bypassed_example.png</code></td><td>旁通的樣子（以飽和為例：開關灰、「旁通」、曲線變淡）</td></tr><tr><td><code>20_vst_page.png</code></td><td>偵測VST插件頁（勾了一個插件）</td></tr><tr><td><code>21_panel_vst.png</code></td><td>VST 插件面板（Dragonfly Plate Reverb）</td></tr><tr><td><code>22_my_projects.png</code></td><td>我的專案</td></tr><tr><td><code>23_export_done.png</code></td><td>匯出完成視窗</td></tr><tr><td><code>30_ai_button.png</code></td><td>右下角「AI」按鈕</td></tr><tr><td><code>31_ai_first_use_privacy.png</code></td><td>第一次打開 AI 助理：使用前說明</td></tr><tr><td><code>32_ai_analysis_progress.png</code></td><td>分析中的進度視窗</td></tr><tr><td><code>33_ai_analysis_card_and_waiting.png</code></td><td>分析結果卡片＋「AI 正在看分析結果…」</td></tr><tr><td><code>34_ai_report_and_suggestions.png</code></td><td>AI 的分析報告＋建議卡片（示意）</td></tr><tr><td><code>35_ai_suggestion_cards_bottom.png</code></td><td>建議卡片捲到最下面（結尾提醒、重新分析按鈕）</td></tr><tr><td><code>36_ai_guide_me_highlight.png</code></td><td>按「帶我去調」：打開 Reverb、薄荷綠框框住混響量旋鈕＋提示</td></tr><tr><td><code>37_ai_followup_concept_question.png</code></td><td>追問「LA2A是甚麼」的真實回答</td></tr><tr><td><code>38_ai_unread_badge.png</code></td><td>AI 按鈕的未讀紅點</td></tr><tr><td><code>40_analysis_page_00.png</code></td><td>混音分析頁：總覽</td></tr><tr><td><code>40_analysis_page_01.png</code></td><td>AI 助理的分析報告</td></tr><tr><td><code>40_analysis_page_02.png</code></td><td>效果器實際壓了多少</td></tr><tr><td><code>40_analysis_page_03.png</code> ～ <code>09</code></td><td>七個面向各一頁（人聲比伴奏、遮蔽、音色、動態、齒音、寬度、空間感）</td></tr><tr><td><code>40_analysis_page_10.png</code></td><td>錄音檢查</td></tr><tr><td><code>50_settings_full.png</code></td><td>設定頁（整頁）</td></tr><tr><td><code>51_about.png</code></td><td>關於我們</td></tr><tr><td><code>52_changelog.png</code></td><td>更新日誌視窗</td></tr></table></body></html>

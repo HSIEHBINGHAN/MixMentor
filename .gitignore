@@ -1,0 +1,19 @@
+# 打包產出（ZIP 超過 GitHub 單檔 100MB 上限，而且裡面有內建的 OpenRouter 金鑰）
+release/
+
+# 打包時才產生的內建金鑰（混淆過，不是加密）
+assets/config/trial.key
+
+# 執行期產生的已存專案
+projects/
+
+# 開發筆記（含個人資訊）
+CLAUDE.md
+
+# 有版權的範例音檔、用舊範例產生的分析音檔
+assets/examples/*.wav
+assets/examples/deesser_detect/*.wav
+
+# Python
+__pycache__/
+*.pyc
